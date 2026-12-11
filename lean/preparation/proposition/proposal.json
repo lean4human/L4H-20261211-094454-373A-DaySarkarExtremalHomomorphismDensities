@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "**Conjecture.** For every finite labelled simple graph $G_\\ell$ and every real $\\beta\\in[0,1]$, one has $f(G_\\ell,\\beta)=f_T(G_\\ell,\\beta)$.",
+      "id": "quantified-pattern-and-density",
+      "lean_fragment": "    ∀ (v : ℕ) (G : SimpleGraph (Fin v)) (beta : ℝ), beta ∈ Set.Icc 0 1 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $G_\\ell$ be a finite labelled simple graph on $v$ vertices. For every nonempty finite simple host graph $H$ on $n$ vertices with $e(H)$ edges, form the profile point\n$$\np(G_\\ell,H)=\\left(\\frac{2e(H)}{n^2},\\frac{\\operatorname{hom}(G_\\ell,H)}{n^v}\\right).\n$$\nHere $\\operatorname{hom}(G_\\ell,H)$ counts all adjacency-preserving maps, including maps that are not injective.",
+      "id": "finite-host-profile",
+      "lean_fragment": "      let profilePoints : Set (ℝ × ℝ) :=\n        {p | ∃ (n : ℕ) (H : SimpleGraph (Fin n)), 0 < n ∧\n          p = ((Nat.card {a : Fin n × Fin n // H.Adj a.1 a.2} : ℝ) / (n : ℝ) ^ 2,\n            (Nat.card {f : Fin v → Fin n // ∀ i j : Fin v, G.Adj i j → H.Adj (f i) (f j)} : ℝ) /\n              (n : ℝ) ^ v)}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $P(G_\\ell)$ be the closure in $\\mathbb R^2$ of these points as $H$ ranges over all such hosts. For $\\beta\\in[0,1]$, define\n$$\nf(G_\\ell,\\beta)=\\sup\\{d\\in\\mathbb R:(\\beta,d)\\in P(G_\\ell)\\},\\qquad",
+      "id": "closed-host-fiber",
+      "lean_fragment": "      sSup {d : ℝ | (beta, d) ∈ closure profilePoints} =",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $\\beta,q\\in[0,1]$, the asymptotic proportions of yellow, red and blue vertices in $T_n^e(q)$ are respectively\n$$\ny=\\sqrt{\\beta}\\,q,\\qquad\nr=1-\\sqrt{1-\\beta(1-q^2)},\\qquad\nb=\\sqrt{1-\\beta(1-q^2)}-\\sqrt{\\beta}\\,q.\n$$\nThe yellow and red classes each induce a clique. The blue class is independent, every red vertex is adjacent to every vertex in the other two classes, and there are no edges between yellow and blue. For finite $n$, take $\\lfloor ny\\rfloor$ yellow and $\\lfloor nr\\rfloor$ red vertices and put the remaining vertices in the blue class. The resulting edge density tends to $\\beta$. Set",
+      "id": "three-class-construction",
+      "lean_fragment": "      let tValue : ℝ → ℝ := fun q =>\n        let nonRed := Real.sqrt (1 - beta * (1 - q ^ 2))\n        let yellow := Real.sqrt beta * q\n        let red := 1 - nonRed\n        let blue := nonRed - yellow\n        let weight : Fin 3 → ℝ := fun c =>\n          if c.val = 0 then red else if c.val = 1 then yellow else blue\n        Finset.univ.sum (fun c : Fin v → Fin 3 =>\n          if ∀ i j : Fin v, G.Adj i j → (c i).val + (c j).val ≤ 2 then\n            Finset.univ.prod (fun i : Fin v => weight (c i))\n          else 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nt(G_\\ell,T_n^e(q))=\\lim_{n\\to\\infty}\\frac{\\operatorname{hom}(G_\\ell,T_n^e(q))}{n^v}.\n$$\nBy Lemma One of the source, this limit equals $\\sum_c\\prod_{u\\in V(G_\\ell)}w_{c(u)}$, where $w_0=r$, $w_1=y$, $w_2=b$ and the sum ranges over maps $c:V(G_\\ell)\\to\\{0,1,2\\}$ satisfying $c(u)+c(w)\\le 2$ for each edge $\\{u,w\\}\\in E(G_\\ell)$.",
+      "id": "family-homomorphism-limit",
+      "lean_fragment": "        Finset.univ.sum (fun c : Fin v → Fin 3 =>\n          if ∀ i j : Fin v, G.Adj i j → (c i).val + (c j).val ≤ 2 then\n            Finset.univ.prod (fun i : Fin v => weight (c i))\n          else 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nf(G_\\ell,\\beta)=\\sup\\{d\\in\\mathbb R:(\\beta,d)\\in P(G_\\ell)\\},\\qquad\nf_T(G_\\ell,\\beta)=\\sup_{q\\in[0,1]}t(G_\\ell,T_n^e(q)),\n$$\nwhere $e=\\beta n^2/2$ and the three-class family $T_n^e(q)$ and its limiting homomorphism density $t$ are defined below.\n\n**Conjecture.** For every finite labelled simple graph $G_\\ell$ and every real $\\beta\\in[0,1]$, one has $f(G_\\ell,\\beta)=f_T(G_\\ell,\\beta)$.",
+      "id": "equality-of-optimal-values",
+      "lean_fragment": "      sSup {d : ℝ | (beta, d) ∈ closure profilePoints} =\n        sSup (Set.image tValue (Set.Icc (0 : ℝ) 1))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-e4d7f2c53a27ac857d0b655c6bfae52c64a3e942",
+  "reading": {
+    "en": {
+      "contribution": "The conjecture asks whether optimizing over this one-parameter family attains the largest limiting homomorphism density among all finite host sequences, for every finite pattern graph and every prescribed density from zero to one, inclusive. The target expresses the family density using the finite sum of vertex-class weights from Lemma One.",
+      "credit": "A. Nicholas Day and Amites Sarkar posed Conjecture One in the first preprint and proved the family density formula in Lemma One. The first preprint appeared in 2019, and the article was published in 2021. The global equality is the question posed in that work.",
+      "motivation": "At a prescribed edge density, the number of copies of a fixed graph can vary greatly across large hosts. Day and Sarkar introduced a family with three vertex classes after showing that the two classical endpoint constructions do not always attain the largest value.",
+      "statement": "Let $G_\\ell$ be a finite labelled simple graph on $v$ vertices. For every nonempty finite simple host graph $H$ on $n$ vertices with $e(H)$ edges, form the profile point\n$$\np(G_\\ell,H)=\\left(\\frac{2e(H)}{n^2},\\frac{\\operatorname{hom}(G_\\ell,H)}{n^v}\\right).\n$$\nHere $\\operatorname{hom}(G_\\ell,H)$ counts all adjacency-preserving maps, including maps that are not injective. Let $P(G_\\ell)$ be the closure in $\\mathbb R^2$ of these points as $H$ ranges over all such hosts. For $\\beta\\in[0,1]$, define\n$$\nf(G_\\ell,\\beta)=\\sup\\{d\\in\\mathbb R:(\\beta,d)\\in P(G_\\ell)\\},\\qquad\nf_T(G_\\ell,\\beta)=\\sup_{q\\in[0,1]}t(G_\\ell,T_n^e(q)),\n$$\nwhere $e=\\beta n^2/2$ and the three-class family $T_n^e(q)$ and its limiting homomorphism density $t$ are defined below.\n\n**Conjecture.** For every finite labelled simple graph $G_\\ell$ and every real $\\beta\\in[0,1]$, one has $f(G_\\ell,\\beta)=f_T(G_\\ell,\\beta)$.",
+      "title": "Day–Sarkar Conjecture One on extremal homomorphism densities"
+    },
+    "zh": {
+      "contribution": "猜想询问，对每个有限模式图和从零到一且包含两端点的每个边密度，在三类图族内优化能否达到全部有限宿主图序列所能给出的最大极限同态密度。形式化采用原文引理一的有限着色权重和来表示该图族的密度。",
+      "credit": "A. Nicholas Day 与 Amites Sarkar 在二〇一九年的第一版预印本中提出猜想一，并在引理一中证明了三类图族的同态密度公式。论文于二〇二一年发表。全宿主最优值与族内最优值相等是两位作者在此提出的问题。",
+      "motivation": "在给定边密度下，同一个模式图在不同大宿主图中的拷贝数可能相差很大。Day 与 Sarkar 发现两种经典端点构造并不总能达到最大值，因此引入了由三类顶点组成的单参数图族。",
+      "statement": "设 $G_\\ell$ 是有 $v$ 个顶点的有限带标号简单图。对每个有 $n$ 个顶点、$e(H)$ 条边的非空有限简单宿主图 $H$，定义轮廓点\n$$\np(G_\\ell,H)=\\left(\\frac{2e(H)}{n^2},\\frac{\\operatorname{hom}(G_\\ell,H)}{n^v}\\right).\n$$\n这里 $\\operatorname{hom}(G_\\ell,H)$ 计数所有保持邻接的映射，允许不同顶点映到同一顶点。令 $P(G_\\ell)$ 为 $H$ 遍历所有此类宿主图所得的轮廓点集在 $\\mathbb R^2$ 中的闭包。对 $\\beta\\in[0,1]$，定义\n$$\nf(G_\\ell,\\beta)=\\sup\\{d\\in\\mathbb R:(\\beta,d)\\in P(G_\\ell)\\},\\qquad\nf_T(G_\\ell,\\beta)=\\sup_{q\\in[0,1]}t(G_\\ell,T_n^e(q)),\n$$\n其中 $e=\\beta n^2/2$，三类图族 $T_n^e(q)$ 及其极限同态密度 $t$ 定义如下。\n\n**猜想。** 对每个有限带标号简单图 $G_\\ell$ 和每个实数 $\\beta\\in[0,1]$，都有 $f(G_\\ell,\\beta)=f_T(G_\\ell,\\beta)$。",
+      "title": "Day 与 Sarkar 的极值同态密度猜想一"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-094454-373A-DaySarkarExtremalHomomorphismDensities",
+  "review_scope": {
+    "boundary_cases": "The zero and one edge densities are retained. The family parameter endpoints recover the quasi-star and quasi-clique asymptotically. The empty pattern is included by Lean and gives homomorphism density one through the unique empty map and empty product.",
+    "correspondence": {
+      "conclusion": "The supremum on the fiber of the full host-profile closure at the prescribed edge density equals the supremum of the limiting densities of members of the three-class family at that density.",
+      "correspondence": "Finite types represent the graph vertex sets, ordered adjacent pairs implement twice the number of undirected edges, and cardinality of adjacency-preserving functions implements the homomorphism count. The source limit formula justifies the finite weighted sum used for each family member.",
+      "definitions": "Section Two specifies homomorphisms and the limiting three-class construction. Section Three, Lemma One, gives its limiting density by admissible class assignments. Section Five defines the closure of the complete host profile and the two upper values.",
+      "hypotheses": "The pattern is a finite labelled simple graph. Host graphs have positive finite order because the normalized coordinates divide by powers of that order. The prescribed density and the parameter over which the family is optimized both range over the closed real unit interval.",
+      "reviewer": "site-review-OScEuUP-Gv6eJUcMnc5rwaKpd_9oz8oXBRi5Krrsyuw",
+      "scope": "The asserted equality covers all finite pattern graphs and the entire closed density interval. The following prose in the paper is its asymptotic restatement. The separately numbered optimizer monotonicity and sparse asymptotic questions are distinct.",
+      "source_statement": "Conjecture One in Section Five on printed page fourteen of the first arXiv version asserts equality of the two optimal homomorphism densities for all finite labelled pattern graphs and all prescribed edge densities in the closed unit interval."
+    },
+    "dependencies": "The source construction and Lemma One supply the mathematical identification of the finite sum with the limit. The frozen Lean file imports Mathlib for simple graphs, finite sums and products, real square roots, closure and supremum.",
+    "domains": "The graph orders are natural numbers, graph vertices are finite ordinal labels, density and parameter are real numbers, and the profile occupies the real plane. Host labels change neither coordinate because both counts are invariant under relabelling.",
+    "nonvacuity": "The three-class construction provides a sequence of positive-order hosts whose edge densities converge to each prescribed value and whose pattern densities converge by Lemma One. Both sets of densities used in the suprema are thus nonempty and bounded in the closed unit interval.",
+    "preparer": "site-publication-e4d7f2c53a27ac857d0b655c6bfae52c64a3e942",
+    "reviewer": "site-review-OScEuUP-Gv6eJUcMnc5rwaKpd_9oz8oXBRi5Krrsyuw",
+    "source_sha256": "096700ca5a05533c27562fc60a6c8dc9e5164af2bd59712155a2352a0fa44a17",
+    "target_digest": "5d75e1794b849abdfad8263d3cbb90b21c233a5567f96af4b083cfb79407b24c"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "A. Nicholas Day",
+      "Amites Sarkar"
+    ],
+    "locator": "First arXiv version, Section Five, printed page fourteen, Conjecture One and the preceding definition of the optimized value. The host profile is defined on printed page thirteen. Section Two defines the three-class family, and Section Three, Lemma One, gives its homomorphism density.",
+    "path": "README.md",
+    "prior_credit": "A. Nicholas Day and Amites Sarkar proposed the conjecture and proved the three-class homomorphism density formula used in the target.",
+    "revision": "e4d7f2c53a27ac857d0b655c6bfae52c64a3e942",
+    "sha256": "096700ca5a05533c27562fc60a6c8dc9e5164af2bd59712155a2352a0fa44a17"
+  },
+  "source_digest": "096700ca5a05533c27562fc60a6c8dc9e5164af2bd59712155a2352a0fa44a17",
+  "sources": {
+    "README.md": {
+      "sha256": "096700ca5a05533c27562fc60a6c8dc9e5164af2bd59712155a2352a0fa44a17"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := by\n  classical\n  exact\n    ∀ (v : ℕ) (G : SimpleGraph (Fin v)) (beta : ℝ), beta ∈ Set.Icc 0 1 →\n      let profilePoints : Set (ℝ × ℝ) :=\n        {p | ∃ (n : ℕ) (H : SimpleGraph (Fin n)), 0 < n ∧\n          p = ((Nat.card {a : Fin n × Fin n // H.Adj a.1 a.2} : ℝ) / (n : ℝ) ^ 2,\n            (Nat.card {f : Fin v → Fin n // ∀ i j : Fin v, G.Adj i j → H.Adj (f i) (f j)} : ℝ) /\n              (n : ℝ) ^ v)}\n      let tValue : ℝ → ℝ := fun q =>\n        let nonRed := Real.sqrt (1 - beta * (1 - q ^ 2))\n        let yellow := Real.sqrt beta * q\n        let red := 1 - nonRed\n        let blue := nonRed - yellow\n        let weight : Fin 3 → ℝ := fun c =>\n          if c.val = 0 then red else if c.val = 1 then yellow else blue\n        Finset.univ.sum (fun c : Fin v → Fin 3 =>\n          if ∀ i j : Fin v, G.Adj i j → (c i).val + (c j).val ≤ 2 then\n            Finset.univ.prod (fun i : Fin v => weight (c i))\n          else 0)\n      sSup {d : ℝ | (beta, d) ∈ closure profilePoints} =\n        sSup (Set.image tValue (Set.Icc (0 : ℝ) 1))\n",
+    "state": "preparing",
+    "target_digest": "5d75e1794b849abdfad8263d3cbb90b21c233a5567f96af4b083cfb79407b24c"
+  },
+  "target_id": "proposition"
+}
