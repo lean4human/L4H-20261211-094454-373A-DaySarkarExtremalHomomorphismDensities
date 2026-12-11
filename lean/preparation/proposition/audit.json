@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Both density endpoints are present. Order zero gives the empty graph, whose two densities are one wherever the host profile has a fiber.",
+      "clause": "quantified-pattern-and-density",
+      "conclusion": "After introducing these variables the target requires the upper-value equality for each permitted graph and density, matching the order of quantification in the paper.",
+      "definitions": "The finite ordinal of the chosen order supplies a representative vertex set for any finite labelled graph, and relabelling preserves graph homomorphism densities.",
+      "dependencies": "This binding relies on the Mathlib types for natural numbers, finite ordinals, real numbers, simple graphs and the closed interval.",
+      "hypotheses": "Membership in the closed real interval is the only premise on the density. There is no connectedness, positive pattern order, or absence of isolated vertices premise.",
+      "nonvacuity": "Every positive order has an edgeless simple graph on its finite ordinal, and the interval contains every proposed interior density as well as zero and one.",
+      "quantifiers": "The target quantifies independently over every natural order, every simple graph on that labelled vertex set, and every real prescribed density in the closed unit interval.",
+      "scope_and_credit": "Section Five explicitly quantifies over all graphs and all densities in the first conjecture of Day and Sarkar.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A one-vertex host is allowed. For the empty pattern the unique empty map contributes one and the power of host order is one.",
+      "clause": "finite-host-profile",
+      "conclusion": "The first coordinate divides twice the edge count by the square of host order, and the second divides the homomorphism count by host order raised to pattern order.",
+      "definitions": "A symmetric loopless adjacency relation counts each unordered host edge in two oriented pairs. The other subtype counts all adjacency-preserving functions from the pattern into the host.",
+      "dependencies": "The Lean expression uses cardinality of finite subtypes and real powers by natural exponents. Both counts are invariant when the host vertices are relabelled.",
+      "hypotheses": "Positive host order makes both real denominators meaningful. The graph type implements simple undirected adjacency and the mapping condition permits repeated images of nonadjacent vertices.",
+      "nonvacuity": "A one-vertex simple host already contributes a profile point, and each coordinate lies between zero and one by comparison with the full set of pairs or functions.",
+      "quantifiers": "For each fixed pattern the set ranges over some positive natural host order and every simple graph at that order, giving all finite host profile points.",
+      "scope_and_credit": "Section Two defines adjacency-preserving maps. Section Five on printed page thirteen uses all unlabelled hosts, which yield exactly the same numerical points as labelled representatives.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty and complete host sequences approach the zero and one density fibers respectively. Real closure gives the endpoint of the complete host sequence even though each member has density less than one.",
+      "clause": "closed-host-fiber",
+      "conclusion": "The left side recovers the first function in Section Five, including density values realized only as limits of a sequence of finite hosts.",
+      "definitions": "The closure of the set of all profile points is taken in the real plane before selecting the density fiber. The supremum selects the upper boundary of that fiber.",
+      "dependencies": "The ambient type is the product of real numbers with its usual topology. Closure applies to profile points and the real supremum then applies to the resulting fiber.",
+      "hypotheses": "Hosts of every positive finite order enter the profile prior to closure, so no finite host is required to have the prescribed density exactly.",
+      "nonvacuity": "For every density the three-class host sequences furnish at least one limit point with that first coordinate. Boundedness follows because the profile closure is contained in the unit square.",
+      "quantifiers": "Fix the pattern graph and the prescribed real density. The set under the supremum then ranges over real second coordinates at that fixed first coordinate.",
+      "scope_and_credit": "The upper profile boundary and the order of these operations are specified by Day and Sarkar on printed page thirteen of Section Five.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Parameter zero has no yellow vertices and parameter one has no red vertices, giving the quasi-star and quasi-clique limits. Zero-sized classes contribute zero weight.",
+      "clause": "three-class-construction",
+      "conclusion": "The proportions and admissible class pairs agree with Section Two. Rounding changes proportions by quantities tending to zero, and the resulting host edge density converges to the prescribed density.",
+      "definitions": "Yellow weight is square root of density times the parameter. Red and blue are computed from the same non-red share. Red connects with every colour, yellow connects with red and yellow, and blue connects only with red.",
+      "dependencies": "Lean encodes the corresponding limits by real square roots and a three-element weight table. The adjacency test encodes allowed class pairs when it ranges over actual pattern edges.",
+      "hypotheses": "The quantity under the shared square root is at least density times parameter squared. Therefore all shares are nonnegative and sum to one, so the floor-sized red and yellow classes fit.",
+      "nonvacuity": "With red and yellow rounded down, there is a valid finite host at every positive order. Its limiting edge density is the yellow share squared plus one minus the non-red share squared, which equals the prescribed density.",
+      "quantifiers": "For every prescribed density and every family parameter in the closed real unit interval the class proportions are fixed while the host order tends to infinity.",
+      "scope_and_credit": "Section Two on printed page four gives the proportions and adjacency pattern. The explicit floors are an equivalent finite rounding convention for its asymptotic construction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For an empty pattern the unique empty colouring contributes the empty product of one. Zero-weight classes are allowed, and any product assigning a vertex to them vanishes.",
+      "clause": "family-homomorphism-limit",
+      "conclusion": "The sum of products of class weights equals the normalized homomorphism limit by Lemma One. A product of individual vertex weights also handles classes with no assigned vertex.",
+      "definitions": "The colour codes zero, one and two represent the paper’s fractional independence weights zero, one half and one. The code sum bound of two models the paper’s bound of one.",
+      "dependencies": "Section Three, Lemma One identifies the genuine homomorphism limit with this finite expression. The Lean target relies on that mathematical identification and uses finite sums and products.",
+      "hypotheses": "Only adjacency in the pattern imposes the endpoint bound. Clique classes exclude collisions along adjacent endpoints in finite hosts, whose normalized effect tends to zero at fixed pattern order.",
+      "nonvacuity": "The sum is finite at every graph order. Its terms are nonnegative, and even before the adjacency check the sum is one since all class weights sum to one.",
+      "quantifiers": "For fixed pattern, density and parameter the finite sum ranges over maps assigning a colour to each vertex, and the product for each admitted map includes all vertices.",
+      "scope_and_credit": "Day and Sarkar prove the family density formula in their Lemma One. It computes the value for the specified family, while the unrestricted upper boundary requires the conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both parameter endpoints and density endpoints remain included. For an edgeless pattern, including the empty one, all host and family densities are one.",
+      "clause": "equality-of-optimal-values",
+      "conclusion": "The asserted positive conclusion is equality. The family limit points supply one inequality, and the universal upper bound on all host-profile limit points is the unresolved direction.",
+      "definitions": "The family side takes the supremum of the image of the parameter interval under the limiting density function. The other side uses the upper boundary of the full host profile.",
+      "dependencies": "The same limiting normalization appears on both sides. A fixed labelled pattern has a negligible normalized collision contribution when comparing homomorphisms with labelled embeddings, as used in Section Two.",
+      "hypotheses": "Both density sets are nonempty and bounded, and the family density is continuous in its parameter by its finite square-root and product expression.",
+      "nonvacuity": "The image includes the value at parameter zero, and its continuous dependence on the parameter gives an attained maximum on the compact interval. This justifies the paper’s equivalent formulation using some family member.",
+      "quantifiers": "For each pattern graph and each prescribed density, the family domain includes every parameter in the closed unit interval, independently of the set used for the first supremum.",
+      "scope_and_credit": "This is the complete first conjecture of Day and Sarkar. The second conjecture imposes monotonicity on the choice of maximizers, a different assertion about the family.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "a5dcd71e40218cf67a87e54421743c1103da9c1839dbb3cd9c20e3986c30ea8a",
+  "repository": "lean4human/L4H-20261211-094454-373A-DaySarkarExtremalHomomorphismDensities",
+  "reviewer_operation": "site-review-OScEuUP-Gv6eJUcMnc5rwaKpd_9oz8oXBRi5Krrsyuw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The first arXiv version of Day and Sarkar, Section Five on printed pages thirteen and fourteen, supplies both value definitions and the complete universally quantified Conjecture One. All host orders and graphs, normalized adjacency-preserving maps, closure before taking the density fiber, the full parameter interval, and the claimed equality are accounted for. Sections Two and Three justify the three-class construction and the replacement of its genuine limit by the finite weighting sum. Compactness and continuity explain the equivalent existence of a best family parameter in the sentence following the equality. The optimizer monotonicity and sparse asymptotic conjectures have separate numbering and are outside this source claim.",
+  "source_digest": "096700ca5a05533c27562fc60a6c8dc9e5164af2bd59712155a2352a0fa44a17",
+  "target_id": "proposition"
+}
