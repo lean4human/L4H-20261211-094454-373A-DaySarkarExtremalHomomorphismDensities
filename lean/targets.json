@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-094454-373A-DaySarkarExtremalHomomorphismDensities",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $G_\\ell$ be a finite labelled simple graph on $v$ vertices. For every nonempty finite simple host graph $H$ on $n$ vertices with $e(H)$ edges, form the profile point\n$$\np(G_\\ell,H)=\\left(\\frac{2e(H)}{n^2},\\frac{\\operatorname{hom}(G_\\ell,H)}{n^v}\\right).\n$$\nHere $\\operatorname{hom}(G_\\ell,H)$ counts all adjacency-preserving maps, including maps that are not injective. Let $P(G_\\ell)$ be the closure in $\\mathbb R^2$ of these points as $H$ ranges over all such hosts. For $\\beta\\in[0,1]$, define\n$$\nf(G_\\ell,\\beta)=\\sup\\{d\\in\\mathbb R:(\\beta,d)\\in P(G_\\ell)\\},\\qquad\nf_T(G_\\ell,\\beta)=\\sup_{q\\in[0,1]}t(G_\\ell,T_n^e(q)),\n$$\nwhere $e=\\beta n^2/2$ and the three-class family $T_n^e(q)$ and its limiting homomorphism density $t$ are defined below.\n\n**Conjecture.** For every finite labelled simple graph $G_\\ell$ and every real $\\beta\\in[0,1]$, one has $f(G_\\ell,\\beta)=f_T(G_\\ell,\\beta)$.",
+          "title": "Day–Sarkar Conjecture One on extremal homomorphism densities",
+          "value": "The equality asks whether a one-parameter family of three-class graphs attains the largest possible limiting homomorphism density of each finite graph at every prescribed edge density."
+        },
+        "zh": {
+          "statement": "设 $G_\\ell$ 是有 $v$ 个顶点的有限带标号简单图。对每个有 $n$ 个顶点、$e(H)$ 条边的非空有限简单宿主图 $H$，定义轮廓点\n$$\np(G_\\ell,H)=\\left(\\frac{2e(H)}{n^2},\\frac{\\operatorname{hom}(G_\\ell,H)}{n^v}\\right).\n$$\n这里 $\\operatorname{hom}(G_\\ell,H)$ 计数所有保持邻接的映射，允许不同顶点映到同一顶点。令 $P(G_\\ell)$ 为 $H$ 遍历所有此类宿主图所得的轮廓点集在 $\\mathbb R^2$ 中的闭包。对 $\\beta\\in[0,1]$，定义\n$$\nf(G_\\ell,\\beta)=\\sup\\{d\\in\\mathbb R:(\\beta,d)\\in P(G_\\ell)\\},\\qquad\nf_T(G_\\ell,\\beta)=\\sup_{q\\in[0,1]}t(G_\\ell,T_n^e(q)),\n$$\n其中 $e=\\beta n^2/2$，三类图族 $T_n^e(q)$ 及其极限同态密度 $t$ 定义如下。\n\n**猜想。** 对每个有限带标号简单图 $G_\\ell$ 和每个实数 $\\beta\\in[0,1]$，都有 $f(G_\\ell,\\beta)=f_T(G_\\ell,\\beta)$。",
+          "title": "Day 与 Sarkar 的极值同态密度猜想一",
+          "value": "该等式询问，一个单参数三类图族能否在每个给定边密度下达到每个有限图的最大全局极限同态密度。"
+        }
+      },
+      "source": {
+        "authors": [
+          "A. Nicholas Day",
+          "Amites Sarkar"
+        ],
+        "locator": "First arXiv version, Section Five, printed page fourteen, Conjecture One and the preceding definition of the optimized value. The host profile is defined on printed page thirteen. Section Two defines the three-class family, and Section Three, Lemma One, gives its homomorphism density.",
+        "path": "README.md",
+        "prior_credit": "A. Nicholas Day and Amites Sarkar proposed the conjecture and proved the three-class homomorphism density formula used in the target.",
+        "revision": "e4d7f2c53a27ac857d0b655c6bfae52c64a3e942",
+        "sha256": "096700ca5a05533c27562fc60a6c8dc9e5164af2bd59712155a2352a0fa44a17"
+      },
+      "state": "preparing",
+      "target_digest": "5d75e1794b849abdfad8263d3cbb90b21c233a5567f96af4b083cfb79407b24c"
+    }
+  }
 }
