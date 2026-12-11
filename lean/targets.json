@@ -24,6 +24,30 @@
           "value": "该等式询问，一个单参数三类图族能否在每个给定边密度下达到每个有限图的最大全局极限同态密度。"
         }
       },
+      "review": {
+        "boundary_cases": "The zero and one edge densities are retained. The family parameter endpoints recover the quasi-star and quasi-clique asymptotically. The empty pattern is included by Lean and gives homomorphism density one through the unique empty map and empty product.",
+        "correspondence": {
+          "conclusion": "The supremum on the fiber of the full host-profile closure at the prescribed edge density equals the supremum of the limiting densities of members of the three-class family at that density.",
+          "correspondence": "Finite types represent the graph vertex sets, ordered adjacent pairs implement twice the number of undirected edges, and cardinality of adjacency-preserving functions implements the homomorphism count. The source limit formula justifies the finite weighted sum used for each family member.",
+          "definitions": "Section Two specifies homomorphisms and the limiting three-class construction. Section Three, Lemma One, gives its limiting density by admissible class assignments. Section Five defines the closure of the complete host profile and the two upper values.",
+          "hypotheses": "The pattern is a finite labelled simple graph. Host graphs have positive finite order because the normalized coordinates divide by powers of that order. The prescribed density and the parameter over which the family is optimized both range over the closed real unit interval.",
+          "reviewer": "site-review-OScEuUP-Gv6eJUcMnc5rwaKpd_9oz8oXBRi5Krrsyuw",
+          "scope": "The asserted equality covers all finite pattern graphs and the entire closed density interval. The following prose in the paper is its asymptotic restatement. The separately numbered optimizer monotonicity and sparse asymptotic questions are distinct.",
+          "source_statement": "Conjecture One in Section Five on printed page fourteen of the first arXiv version asserts equality of the two optimal homomorphism densities for all finite labelled pattern graphs and all prescribed edge densities in the closed unit interval."
+        },
+        "dependencies": "The source construction and Lemma One supply the mathematical identification of the finite sum with the limit. The frozen Lean file imports Mathlib for simple graphs, finite sums and products, real square roots, closure and supremum.",
+        "domains": "The graph orders are natural numbers, graph vertices are finite ordinal labels, density and parameter are real numbers, and the profile occupies the real plane. Host labels change neither coordinate because both counts are invariant under relabelling.",
+        "evidence": {
+          "audit_sha256": "c4c6b065de52ce95ff4a58911b995c9c0cc0c4685bd514bbbabc24924d9e8196",
+          "owner_pull_request": 1,
+          "proposal_sha256": "a5dcd71e40218cf67a87e54421743c1103da9c1839dbb3cd9c20e3986c30ea8a"
+        },
+        "nonvacuity": "The three-class construction provides a sequence of positive-order hosts whose edge densities converge to each prescribed value and whose pattern densities converge by Lemma One. Both sets of densities used in the suprema are thus nonempty and bounded in the closed unit interval.",
+        "preparer": "site-publication-e4d7f2c53a27ac857d0b655c6bfae52c64a3e942",
+        "reviewer": "site-review-OScEuUP-Gv6eJUcMnc5rwaKpd_9oz8oXBRi5Krrsyuw",
+        "source_sha256": "096700ca5a05533c27562fc60a6c8dc9e5164af2bd59712155a2352a0fa44a17",
+        "target_digest": "5d75e1794b849abdfad8263d3cbb90b21c233a5567f96af4b083cfb79407b24c"
+      },
       "source": {
         "authors": [
           "A. Nicholas Day",
@@ -35,7 +59,7 @@
         "revision": "e4d7f2c53a27ac857d0b655c6bfae52c64a3e942",
         "sha256": "096700ca5a05533c27562fc60a6c8dc9e5164af2bd59712155a2352a0fa44a17"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "5d75e1794b849abdfad8263d3cbb90b21c233a5567f96af4b083cfb79407b24c"
     }
   }
